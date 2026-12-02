@@ -1,9 +1,11 @@
-import { defineConfig } from 'cf/config';
+import { defineConfig, defineWorker } from 'cf/config';
 
 export default defineConfig({
-  name: 'purandhar',
-  compatibilityDate: '2026-12-01',
-  assets: {
-    directory: './dist',
-  },
+  worker: defineWorker({
+    name: 'purandhar',
+    compatibilityDate: '2026-12-01',
+    assets: {
+      htmlHandling: 'auto-trailing-slash',
+    },
+  }),
 });

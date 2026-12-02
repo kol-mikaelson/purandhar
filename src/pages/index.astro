@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title={site.name} active="home">
+  <!-- Open Editorial Cover -->
+  <section class="cover">
+    <div class="container">
+      <div class="cover-eyebrow">
+        <span class="tamil-display cover-tamil">{site.tamilGreeting}</span>
+        <span class="eyebrow-sep" aria-hidden="true">·</span>
+        <span class="mono-eyebrow">{site.location}</span>
+      </div>
+
+      <h1 class="serif-title cover-headline">
+        {site.headline}
+      </h1>
+
+      <div class="cover-foot">
+        <p class="cover-intro">{site.intro}</p>
+
+        <div class="cover-links">
+          <a href={`mailto:${site.email}`} class="brass-link">{site.email}</a>
+          <a href="/about" class="brass-link">about &amp; background →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work Ledger -->
+  <section id="work" class="ledger-section">
+    <div class="container">
+      <div class="ledger-head">
+        <h2 class="ledger-title">work</h2>
+        <span class="ledger-count">{String(site.work.length).padStart(2, '0')} roles</span>
+      </div>
+
+      <ul class="ledger-list">
+        {site.work.map((item) => (
+          <li class="ledger-row">
+            <span class="row-meta">{item.period}</span>
+
+            <div class="row-main">
+              <h3 class="row-heading">
+                {item.companyUrl ? (
+                  <a href={item.companyUrl} target="_blank" rel="noopener noreferrer">
+                    {item.company}
+                  </a>
+                ) : (
+                  item.company
+                )}
+                <span class="row-sub"> — {item.role}</span>
+              </h3>
+              <p class="row-summary">{item.summary}</p>
+              <p class="row-stack">{item.stack}</p>
+            </div>
+
+            {item.companyUrl && (
+              <a
+                href={item.companyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="row-action"
+              >
+                site ↗
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Projects Ledger -->
+  <section id="projects" class="ledger-section">
+    <div class="container">
+      <div class="ledger-head">
+        <h2 class="ledger-title">selected projects</h2>
+        <span class="ledger-count">{String(site.projects.length).padStart(2, '0')} builds</span>
+      </div>
+
+      <ul class="ledger-list">
+        {site.projects.map((project, idx) => (
+          <li class="ledger-row">
+            <span class="row-meta">{String(idx + 1).padStart(2, '0')}</span>
+
+            <div class="row-main">
+              <h3 class="row-heading">
+                {project.linkUrl ? (
+                  <a href={project.linkUrl} target="_blank" rel="noopener noreferrer">
+                    {project.name}
+                  </a>
+                ) : (
+                  project.name
+                )}
+              </h3>
+              <p class="row-summary">{project.summary}</p>
+              <p class="row-stack">{project.stack}</p>
+            </div>
+
+            {project.linkUrl && (
+              <a
+                href={project.linkUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="row-action"
+              >
+                {project.linkLabel ?? 'view'} ↗
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Publications Ledger -->
+  <section id="publications" class="ledger-section">
+    <div class="container">
+      <div class="ledger-head">
+        <h2 class="ledger-title">publications</h2>
+        <span class="ledger-count">{String(site.publications.length).padStart(2, '0')} papers</span>
+      </div>
+
+      <ul class="ledger-list">
+        {site.publications.map((pub) => (
+          <li class="ledger-row">
+            <span class="row-meta">{pub.year}</span>
+
+            <div class="row-main">
+              <h3 class="row-heading">
+                <a href={pub.linkUrl} target="_blank" rel="noopener noreferrer">
+                  {pub.title}
+                </a>
+              </h3>
+              <p class="row-stack">{pub.venue}</p>
+            </div>
+
+            <a
+              href={pub.linkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="row-action"
+            >
+              paper ↗
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cover {
+    padding-block: clamp(4.5rem, 11vw, 8.25rem) clamp(3.75rem, 8vw, 6rem);
+  }
+
+  .cover-eyebrow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .cover-tamil {
+    font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+    letter-spacing: 0.02em;
+  }
+
+  .eyebrow-sep {
+    color: var(--brass);
+    font-weight: 600;
+  }
+
+  .cover-headline {
+    margin: 0 0 2.5rem;
+    font-size: clamp(2.85rem, 6.8vw, 5.15rem);
+    max-width: 15.5ch;
+    color: var(--ink);
+  }
+
+  .cover-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  @media (min-width: 780px) {
+    .cover-foot {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2.5rem;
+    }
+  }
+
+  .cover-intro {
+    margin: 0;
+    font-size: 15.5px;
+    color: var(--ink-secondary);
+    max-width: 56ch;
+    line-height: 1.65;
+  }
+
+  .cover-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    flex-shrink: 0;
+  }
+</style>

@@ -1,0 +1,368 @@
+:root {
+  /* Madras Modernist Print palette */
+  --bg: #f5efe6;
+  --bg-hover: #eee6d9;
+  --ink: #1a1412;
+  --ink-secondary: #4a3f38;
+  --muted: #786a60;
+  --rule: #dcd2c4;
+  --rule-strong: #c8bba8;
+  --vermilion: #b82925;
+  --brass: #b88b36;
+
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-tamil: 'Noto Sans Tamil', sans-serif;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --max-width: 1020px;
+  --gutter: clamp(1.25rem, 4.5vw, 3.25rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-size: 15.5px;
+  line-height: 1.6;
+  text-transform: lowercase;
+}
+
+::selection {
+  background-color: var(--vermilion);
+  color: var(--bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Header */
+.site-header {
+  border-bottom: 1px solid var(--rule);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 4.5rem;
+  flex-wrap: wrap;
+  padding-block: 0.75rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.brand-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--vermilion);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 1.85rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+}
+
+.nav-links a {
+  color: var(--ink-secondary);
+  transition: color 0.18s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.is-active {
+  color: var(--vermilion);
+}
+
+.nav-links a.nav-resume {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.nav-links a.nav-resume:hover {
+  color: var(--ink);
+}
+
+/* Shared Editorial Typography */
+.mono-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  color: var(--muted);
+}
+
+.tamil-display {
+  font-family: var(--font-tamil);
+  font-weight: 600;
+  color: var(--vermilion);
+}
+
+.serif-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+}
+
+/* Print-Ledger Sections */
+.ledger-section {
+  padding-block: clamp(3.5rem, 7vw, 5.25rem);
+  border-top: 1px solid var(--rule);
+}
+
+.ledger-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.ledger-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  color: var(--vermilion);
+}
+
+.ledger-count {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.ledger-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.ledger-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem 2rem;
+  padding-block: 1.55rem;
+  border-bottom: 1px solid var(--rule);
+  transition: background-color 0.2s var(--ease), padding-inline 0.25s var(--ease);
+}
+
+@media (min-width: 780px) {
+  .ledger-row {
+    grid-template-columns: 185px 1fr auto;
+    align-items: baseline;
+  }
+}
+
+.ledger-row:hover {
+  background-color: var(--bg-hover);
+  padding-inline: 0.85rem;
+}
+
+.row-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.row-heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.38rem, 2.2vw, 1.65rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.row-heading a {
+  transition: color 0.18s ease;
+}
+
+.ledger-row:hover .row-heading,
+.ledger-row:hover .row-heading a {
+  color: var(--vermilion);
+}
+
+.row-sub {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.row-summary {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+  max-width: 58ch;
+  line-height: 1.6;
+}
+
+.row-stack {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.row-action {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-bottom: 1px solid rgba(184, 139, 54, 0.55);
+  padding-bottom: 1px;
+  transition: color 0.18s ease, border-color 0.18s ease, transform 0.2s var(--ease);
+}
+
+.row-action:hover,
+.ledger-row:hover .row-action {
+  color: var(--vermilion);
+  border-color: var(--vermilion);
+}
+
+/* Now Playing Strip */
+.now-playing {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.np-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--vermilion);
+  display: inline-block;
+  animation: np-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes np-pulse {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.np-link {
+  color: var(--ink);
+  border-bottom: 1px solid rgba(184, 139, 54, 0.65);
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.np-link:hover {
+  color: var(--vermilion);
+  border-color: var(--vermilion);
+}
+
+/* Inline Brass-Underlined Link */
+.brass-link {
+  color: var(--ink);
+  border-bottom: 1px solid rgba(184, 139, 54, 0.7);
+  padding-bottom: 1px;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.brass-link:hover {
+  color: var(--vermilion);
+  border-color: var(--vermilion);
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--rule);
+  padding-block: 2.25rem 3rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+}
+
+.footer-links a:hover {
+  color: var(--vermilion);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .np-dot {
+    animation: none;
+  }
+}

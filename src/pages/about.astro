@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title={`about — ${site.name}`} active="about">
+  <section class="about-cover">
+    <div class="container">
+      <div class="about-eyebrow">
+        <span class="tamil-display about-tamil">{site.tamilGreeting}</span>
+        <span class="eyebrow-sep" aria-hidden="true">·</span>
+        <span class="mono-eyebrow">about</span>
+      </div>
+
+      <div class="about-grid">
+        <aside class="about-facts">
+          <dl class="facts-list">
+            {site.about.facts.map((fact) => (
+              <div class="fact-row">
+                <dt class="mono-eyebrow">{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
+
+        <div class="about-prose">
+          {site.about.paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+
+          <div class="about-cta-row">
+            <a href={`mailto:${site.email}`} class="brass-link">
+              {site.email} ↗
+            </a>
+            <a
+              href={site.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="brass-link"
+            >
+              download resume ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leadership Ledger -->
+  <section class="ledger-section">
+    <div class="container">
+      <div class="ledger-head">
+        <h2 class="ledger-title">leadership &amp; community</h2>
+        <span class="ledger-count">{String(site.leadership.length).padStart(2, '0')} roles</span>
+      </div>
+
+      <ul class="ledger-list">
+        {site.leadership.map((item) => (
+          <li class="ledger-row">
+            <span class="row-meta">{item.period}</span>
+            <div class="row-main">
+              <h3 class="row-heading">{item.org}</h3>
+              <p class="row-summary">{item.role}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-cover {
+    padding-block: clamp(3.5rem, 8vw, 6rem) clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .about-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .about-tamil {
+    font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+  }
+
+  .eyebrow-sep {
+    color: var(--brass);
+    font-weight: 600;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.75rem 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  @media (min-width: 780px) {
+    .about-grid {
+      grid-template-columns: 260px 1fr;
+    }
+  }
+
+  .facts-list {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .fact-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .fact-row dd {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+
+  .about-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+    font-size: 16px;
+    line-height: 1.72;
+    color: var(--ink-secondary);
+    max-width: 60ch;
+  }
+
+  .about-prose p {
+    margin: 0;
+  }
+
+  .about-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+</style>
